@@ -1,0 +1,114 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "park1",
+      "properties": { "leisure": "park", "name": "Plaza Verde" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.7040, 40.4170],
+            [-3.7030, 40.4170],
+            [-3.7030, 40.4164],
+            [-3.7040, 40.4164],
+            [-3.7040, 40.4170]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "b1",
+      "properties": { "building": "yes", "building:levels": 6 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.7028, 40.4172],
+            [-3.7022, 40.4172],
+            [-3.7022, 40.4168],
+            [-3.7028, 40.4168],
+            [-3.7028, 40.4172]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "b2",
+      "properties": { "building": "residential", "building:levels": 4 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.7020, 40.4172],
+            [-3.7014, 40.4172],
+            [-3.7014, 40.4167],
+            [-3.7020, 40.4167],
+            [-3.7020, 40.4172]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "b3",
+      "properties": { "building": "yes", "height": 28 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.7028, 40.4163],
+            [-3.7021, 40.4163],
+            [-3.7021, 40.4158],
+            [-3.7028, 40.4158],
+            [-3.7028, 40.4163]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "road1",
+      "properties": { "highway": "residential", "name": "Calle Mayor" },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-3.7045, 40.4166],
+          [-3.7010, 40.4166]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "road2",
+      "properties": { "highway": "secondary" },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-3.7025, 40.4178],
+          [-3.7025, 40.4155]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "water1",
+      "properties": { "natural": "water" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.7015, 40.4163],
+            [-3.7010, 40.4163],
+            [-3.7010, 40.4159],
+            [-3.7015, 40.4159],
+            [-3.7015, 40.4163]
+          ]
+        ]
+      }
+    }
+  ]
+}
