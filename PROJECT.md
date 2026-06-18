@@ -138,19 +138,149 @@ verde, huertos, agua, sombra, aparcamiento, solar, edificios, peatonal, viario, 
 - **Cargar otra zona:** `loadFromLocation("Oviedo")` (geocoding) o herramienta "Seleccionar área" (rectángulo → bbox → Overpass); el origen se re-centra con `setOrigin` automáticamente.
 - **Cambiar zona/proyección:** editar `config.center` y `config.projectionDef` en [src/core/config.ts](src/core/config.ts).
 
-## 11. Pendiente / backlog
+🧊 Edición y coherencia de interacción
 
-- [ ] Edición directa en 3D con `TransformControls` (mover/rotar/escalar features y assets) sincronizada al GeoStore
-- [ ] `EditController` común que unifique lógica de edición 2D/3D (hoy EditTool 2D + selección 3D separados)
-- [ ] Inserción/eliminación de vértices intermedios en edición 2D (hoy solo mover)
-- [ ] Snapping entre features y a cuadrícula al dibujar/editar
-- [ ] Instancing real (InstancedMesh) para assets repetidos + LOD
-- [ ] Polígonos con huecos (anillos interiores) en loaders
-- [ ] Multi-proyecto con metadata y selector en UI (hoy persiste un único `"default"`)
-- [ ] Code-splitting / import dinámico de three + GLTFLoader (>500 kB)
-- [ ] Métricas avanzadas (sombra solar por hora, isocronas de transporte, ratio verde/habitante)
-- [ ] Nuevas entidades (estación transporte, recarga EV como feature, barreras acústicas, zonas inundables)
-- [ ] Adaptación automática capas/assets según densidad de la zona
+ Edición directa en 3D con TransformControls (mover/rotar/escalar features y assets) sincronizada al GeoStore
+ EditController común que unifique lógica de edición 2D/3D
+ Sincronización total de ediciones 2D ↔ 3D (una única fuente de interacción)
+
+
+✏️ Edición geométrica avanzada (2D)
+
+ Inserción de vértices en segmentos
+ Eliminación de vértices con validación de geometría
+ Snapping:
+
+a vértices
+a segmentos
+a cuadrícula (opcional configurable)
+
+
+
+
+🌍 Gestión de mapa real (CRÍTICO UX)
+
+ Búsqueda de ubicación real (dirección/postal) vía geocoding (Nominatim)
+ Selección de zona por nombre (ciudad, barrio, etc.)
+ Selector de área interactivo (drag bbox en 2D)
+ Visualización de zona activa:
+
+bounding box
+nombre de ubicación
+centro geográfico
+
+
+ Panel de contexto geográfico (UI):
+
+coordenadas
+tamaño
+nº features
+
+
+ Persistencia de zona en ProjectStore
+ Cambio dinámico de zona sin reiniciar app
+ Ampliación de límites de renderizado (gestión de bounding extents grandes)
+
+
+🧱 GIS y geometría avanzada
+
+ Soporte completo de geometrías:
+
+MultiPolygon
+MultiLineString
+
+
+ Polígonos con huecos (anillos interiores)
+ Validaciones geométricas robustas (anti-corruption layer en loaders)
+
+
+🧩 Assets y sistema urbano
+
+ Alineación completa Assets ↔ Capas (FeatureType)
+ Reglas de colocación por capa (context-aware assets)
+ Transformación interactiva de assets (mover/rotar/escalar persistente)
+ Instancing real (InstancedMesh) para assets repetidos
+ Sistema LOD básico para distancia
+
+
+🏗️ Modelo urbano extendido
+
+ Nuevas entidades urbanas:
+
+estaciones de transporte
+puntos de recarga EV (como feature)
+barreras acústicas
+zonas inundables
+infraestructura ciclista avanzada
+mobiliario inteligente (IoT)
+
+
+
+
+📊 Análisis y métricas
+
+ Métricas avanzadas:
+
+sombra solar por hora
+isocronas de transporte
+ratio verde/habitante
+
+
+ Actualización incremental (no recalcular todo en cada cambio)
+
+
+🧠 Adaptatividad del sistema
+
+ Adaptación automática según densidad urbana:
+
+visibilidad de capas
+sugerencias de assets
+
+
+ Perfil de zona:
+
+urbana densa
+suburbana
+rural
+
+
+
+
+💾 Persistencia y proyectos
+
+ Multi-proyecto real:
+
+múltiples IDs
+metadata (nombre, ubicación, fecha)
+
+
+ Selector de proyecto en UI
+ Preview de proyecto (bbox + resumen)
+
+
+⚡ Rendimiento y bundle
+
+ Code-splitting:
+
+three.js
+GLTFLoader
+controls
+
+
+ Lazy loading de escenas 3D
+ Optimización de reconstrucción tras cambios en GeoStore
+
+
+🔌 Arquitectura y extensibilidad
+
+ Expansión PluginAPI:
+
+herramientas 2D
+reglas de edición
+análisis personalizados
+
+
+ Hooks avanzados de EventBus (middleware opcional)
 
 ## 12. Convenciones
 
